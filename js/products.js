@@ -16,7 +16,12 @@ window.MARKET = {
   signupTo: 'hello@azokistudios.com',
   currency: '$',
   /* Stripe Payment Links: one for the figure, one per poster size (small, medium, large) */
-  links: { figure: '', posterS: '', posterM: '', posterL: '' },
+  links: {
+    figure: 'https://buy.stripe.com/bJecMZ8NS6BlaICftE4sE00',
+    posterS: 'https://buy.stripe.com/28E00d8NS9NxbMG6X84sE01',
+    posterM: 'https://buy.stripe.com/aFa5kx2pu4td8Au95g4sE02',
+    posterL: 'https://buy.stripe.com/dRm6oBfcg6Bl8AugxI4sE03'
+  },
   studios: 'https://azokistudios.com',
   codedLens: 'https://codedlens.com',
   categories: [
