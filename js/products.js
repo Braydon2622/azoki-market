@@ -1,42 +1,40 @@
 /* The Azoki Market catalogue. Edit this file to change what the shop sells.
 
-   PLACEHOLDERS TO REPLACE BEFORE GOING LIVE
-   - Prices, size lists and "details" lines are stand-ins, EXCEPT the Coded Lens prints (No. 001 to 010):
-     those were costed on 2026-11-24 from Printify (Sensaria matte posters, US shipping included in
-     the price). `prices` lists one price per size, in the same order as options.Size.
-   - Product pictures are drawn by the site from the artwork in assets/ (a frame, a hanging
-     cloth, a light box, a sweatshirt). Swap in real photos by setting `photo: 'assets/your.jpg'`
-     on a product: when it is set, the photo is shown instead of the drawn mock-up.
-   - Checkout is built for Shopify. Set `shopify` to the store's address (for example
-     'azoki-market.myshopify.com') and give each product that is for sale a `variants` list:
-     one Shopify variant id per choice, keyed by the option values joined with ' / ', e.g.
-       variants: { '12 x 16 in': '45000000000001', '18 x 24 in': '45000000000002' }
-     The cart's checkout button then sends the whole cart to Shopify's checkout.
-     A product with no `variants` says "coming soon" once the shop is open.
-
-   OPENING THE SHOP
-   - `open: false` means nothing is for sale yet: prices are hidden everywhere, "add to cart"
-     becomes "shortlist", and the shortlist is sent along with the email sign-up.
-     Change it to `open: true` once `shopify` is set and at least one product has `variants`.
-   - signupTo is where sign-ups are emailed (through formsubmit.co).
+   WHAT IS FOR SALE
+   - Two things: the vinyl figure, and the Coded Lens ASCII posters (No. 001 to 009).
+   - Payment is Stripe Payment Links. `buy` lists one link per size, in the same order as
+     options.Size (a product with one size has one link). The site sends buyers straight to the
+     link and adds ?client_reference_id=<product>__<size> so each Stripe payment says which
+     design and size was bought. Poster orders are then placed in Printify by hand.
+   - A product with no links shows "coming soon".
+   - Poster prices were costed on 2026-11-24 from Printify (Sensaria matte posters, US shipping
+     included in the price). The figure is $9.99 plus flat US shipping, charged by Stripe.
+   - signupTo is where newsletter sign-ups are emailed (through formsubmit.co).
 */
 window.MARKET = {
-  open: false,
+  open: true,
   signupTo: 'hello@azokistudios.com',
   currency: '$',
-  shopify: '',
-  checkoutUrl: '',
+  /* Stripe Payment Links: one for the figure, one per poster size (small, medium, large) */
+  links: { figure: '', posterS: '', posterM: '', posterL: '' },
   studios: 'https://azokistudios.com',
   codedLens: 'https://codedlens.com',
   categories: [
-    { id: 'prints', name: 'Prints', note: 'Framed-size art prints' },
-    { id: 'tapestries', name: 'Tapestries', note: 'Wall hangings' },
-    { id: 'glow', name: 'Glow boxes', note: 'Light-up shadow boxes' },
-    { id: 'embroidery', name: 'Embroidery', note: 'Stitched crewnecks' },
-    { id: 'mirrors', name: 'Mirrors', soon: true },
-    { id: 'figures', name: 'Figures', soon: true }
+    { id: 'figures', name: 'Vinyl figure', note: 'Limited to 500, final stock' },
+    { id: 'prints', name: 'ASCII posters', note: 'Old masters, retyped' }
   ],
   products: [
+    {
+      id: 'tangerine-figure', no: '000', name: 'The Tangerine Figure', cat: 'figures', type: 'figure', limited: true,
+      photo: 'assets/fig-render.jpg', art: 'assets/fig-render.jpg', wall: '#efe9dd', price: 9.99, ship: 5.99,
+      photos: [
+        ['assets/fig-render.jpg', 'Studio'], ['assets/fig-front.jpg', 'Front'], ['assets/fig-three-quarter.jpg', 'Side'],
+        ['assets/fig-back.jpg', 'Back'], ['assets/fig-fern.jpg', 'At home'], ['assets/fig-flowers.jpg', 'On a shelf']
+      ],
+      blurb: 'Green buzzcut, blond tee, wide jeans, chunky sneakers and a tangerine in his hand. A limited vinyl figure: only 500 were ever made, and these boxed ones are the last of them.',
+      options: {},
+      details: ['Vinyl figure, boxed', 'Limited edition: only 500 were ever made', 'Final stock', '$9.99 plus $5.99 shipping in the US']
+    },
     {
       id: 'starry-print', no: '001', name: "Starry Night.exe", cat: 'prints', type: 'print', lens: true, land: true,
       art: 'assets/cl-starry.jpg', zoom: 'assets/cl-starry-zoom.jpg', wall: '#c9cfd8', price: 34, prices: [34, 44, 69],
@@ -99,82 +97,6 @@ window.MARKET = {
       blurb: "Jellyfish rising through dark water, drawn entirely in text. Original Azoki art from the world of Code Sea.",
       options: { Size: ['12 x 16 in', '18 x 24 in', '24 x 32 in'] },
       details: ["Art print on museum-grade matte paper","Frame not included","Free shipping in the US","Every mark in the picture is a letter, number or symbol","Original Azoki art","Made with Coded Lens, in the Sea Night look"]
-    },
-    {
-      /* The make-your-own print. `custom: true` changes its wording: it is made from a picture
-         the customer turns into text with Coded Lens and sends in. */
-      id: 'custom-print', no: '010', name: 'Your Own Print', cat: 'prints', type: 'print', custom: true,
-      art: 'assets/cl-pet.jpg', zoom: 'assets/cl-pet-zoom.jpg', lens: true, wall: '#d9d2e0', price: 45, prices: [45, 59, 79],
-      blurb: 'Your photo, or your pet, rebuilt from letters and printed. You make the picture yourself in Coded Lens, the free Azoki tool that turns any photo or clip into text art, then send it in.',
-      options: { Size: ['12 x 16 in', '18 x 24 in', '24 x 32 in'] },
-      details: ['Made from your own picture', 'Art print on museum-grade matte paper', 'Frame not included', 'Free shipping in the US']
-    },
-    {
-      id: 'sunset-print', no: '011', name: 'Hearthside, 18:36', cat: 'prints', type: 'print',
-      art: 'assets/art-village-sunset.jpg', wall: '#e3cdb4', price: 24, frame: '#6b4a2e',
-      from: 'Hearthside', fromId: 'hearthside',
-      blurb: 'The painted village at sunset, seen from high above, with the lamps about to come on.',
-      options: { Size: ['11 x 14 in', '12 x 18 in', '16 x 20 in', '18 x 24 in'] }, step: 6,
-      details: ['Art print, ready for a standard frame', 'Frame not included']
-    },
-    {
-      id: 'noon-print', no: '012', name: 'Hearthside, Noon', cat: 'prints', type: 'print',
-      art: 'assets/art-village-noon.jpg', wall: '#d5dcc6', price: 24, frame: '#6b4a2e',
-      from: 'Hearthside', fromId: 'hearthside',
-      blurb: 'Red roofs, blue roofs and a great deal of green. The village at its brightest.',
-      options: { Size: ['11 x 14 in', '12 x 18 in', '16 x 20 in', '18 x 24 in'] }, step: 6,
-      details: ['Art print, ready for a standard frame', 'Frame not included']
-    },
-    {
-      id: 'shark-tapestry', no: '013', name: 'The Shark', cat: 'tapestries', type: 'tapestry',
-      art: 'assets/art-school.jpg', wall: '#cdd3d6', price: 38,
-      from: 'Code Sea', fromId: 'codesea',
-      blurb: 'A shark in text cruising over the reef, big enough to hang behind a desk or a bed.',
-      options: { Size: ['51 x 59 in', '59 x 79 in'] }, step: 14,
-      details: ['Fabric wall hanging', 'Hangs from pins, clips or a rod']
-    },
-    {
-      id: 'night-tapestry', no: '014', name: 'Lamps Lit', cat: 'tapestries', type: 'tapestry',
-      art: 'assets/art-village-night.jpg', wall: '#d2cbbd', price: 38,
-      from: 'Hearthside', fromId: 'hearthside',
-      blurb: 'Hearthside after dark: windows and street lamps glowing in a moonlit forest.',
-      options: { Size: ['51 x 59 in', '59 x 79 in'] }, step: 14,
-      details: ['Fabric wall hanging', 'Hangs from pins, clips or a rod']
-    },
-    {
-      id: 'reef-tapestry', no: '015', name: 'The Shallows', cat: 'tapestries', type: 'tapestry', wide: true,
-      art: 'assets/art-reef.jpg', wall: '#efe3cd', price: 38,
-      from: 'Desktop Reef', fromId: 'desktop-reef',
-      blurb: 'Coral gardens in turquoise water, seen from above. The loudest thing in the shop.',
-      options: { Size: ['59 x 51 in', '79 x 59 in'] }, step: 14,
-      details: ['Fabric wall hanging', 'Hangs from pins, clips or a rod']
-    },
-    {
-      id: 'whale-glow', no: '016', name: 'Whale Glow Box', cat: 'glow', type: 'glow',
-      art: 'assets/art-whale.jpg', wall: '#17130f', price: 64, tint: '120, 185, 255',
-      from: 'Code Sea', fromId: 'codesea',
-      blurb: 'The whale, lit from behind. Off, it is a dark picture in a frame. On, the letters glow like a screen in a dark room.',
-      options: { Size: ['Small', 'Large'] }, step: 30,
-      details: ['Back-lit shadow box', 'Stands on a shelf or hangs on a wall']
-    },
-    {
-      id: 'bloom-glow', no: '017', name: 'Bloom Glow Box', cat: 'glow', type: 'glow',
-      art: 'assets/art-glow.jpg', wall: '#17130f', price: 64, tint: '110, 235, 215',
-      from: 'Code Sea', fromId: 'codesea',
-      blurb: 'A bioluminescent bloom, the rarest thing in Code Sea, kept in a box you can switch on whenever you like.',
-      options: { Size: ['Small', 'Large'] }, step: 30,
-      details: ['Back-lit shadow box', 'Stands on a shelf or hangs on a wall']
-    },
-    {
-      id: 'city-crew', no: '018', name: 'City Crewneck', cat: 'embroidery', type: 'crew',
-      wall: '#dcd3c1', price: 58,
-      blurb: 'A skyline stitched across the chest in a single thread colour, framed like a postage stamp. Pick your city.',
-      options: {
-        City: ['Atlanta', 'Boston', 'Dallas', 'Las Vegas', 'New York City', 'Toronto'],
-        Colour: ['Cream', 'Black'],
-        Size: ['S', 'M', 'L', 'XL', '2XL']
-      },
-      details: ['Embroidered, not printed', 'Six cities to choose from']
     }
   ]
 };

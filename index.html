@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Azoki Market | Real objects from made-up worlds</title>
-<meta name="description" content="Azoki Market: ASCII art prints, tapestries, glow boxes and embroidery. The physical half of Azoki.">
+<meta name="description" content="Azoki Market: the limited vinyl figure, 1 of 500, now $9.99, and Coded Lens ASCII posters.">
 <link rel="canonical" href="https://azokimarket.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Azoki Market">
 <meta property="og:url" content="https://azokimarket.com/">
 <meta property="og:title" content="Azoki Market: real objects from made-up worlds">
-<meta property="og:description" content="Prints, tapestries, glow boxes and embroidery. The physical half of Azoki.">
+<meta property="og:description" content="The limited vinyl figure, 1 of 500, final stock at $9.99. Plus ASCII posters of old masters, retyped.">
 <meta property="og:image" content="https://azokimarket.com/assets/share-home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -28,8 +28,8 @@
 
 <div class="bar" aria-hidden="true">
   <div class="bar-track">
-    <span>ASCII prints</span><i>●</i><span>Tapestries</span><i>●</i><span>Glow boxes</span><i>●</i><span>Embroidery</span><i>●</i><span>Objects from the worlds of Azoki Studios</span><i>●</i><span>Small batches</span><i>●</i>
-    <span>ASCII prints</span><i>●</i><span>Tapestries</span><i>●</i><span>Glow boxes</span><i>●</i><span>Embroidery</span><i>●</i><span>Objects from the worlds of Azoki Studios</span><i>●</i><span>Small batches</span><i>●</i>
+    <span>Vinyl figure</span><i>●</i><span>Only 500 ever made</span><i>●</i><span>Final stock, $9.99</span><i>●</i><span>ASCII posters</span><i>●</i><span>Old masters, retyped</span><i>●</i>
+    <span>Vinyl figure</span><i>●</i><span>Only 500 ever made</span><i>●</i><span>Final stock, $9.99</span><i>●</i><span>ASCII posters</span><i>●</i><span>Old masters, retyped</span><i>●</i>
   </div>
 </div>
 
@@ -37,45 +37,38 @@
   <a class="logo" href="index.html" aria-label="Azoki Market, home">AZ<span class="o" aria-hidden="true"></span>KI<em>market</em></a>
   <nav class="nav-links" aria-label="Sections">
     <a href="#shop">Shop</a>
-    <a href="#lens">ASCII prints</a>
-    <a href="#glow">Glow boxes</a>
-    <a href="#custom">Make your own</a>
-    <a href="#stitch">Embroidery</a>
+    <a href="#figure">The figure</a>
+    <a href="#lens">ASCII posters</a>
     <a href="#studio">The studio</a>
   </nav>
   <div class="switch" role="group" aria-label="Azoki sites">
     <a data-sibling="studios" href="https://azokistudios.com">Studios</a>
     <span class="on" aria-current="page">Market</span>
   </div>
-  <button class="cartbtn" data-open-cart>Cart (<span data-cart-count>0</span>)</button>
 </header>
 
 <main>
-<!-- ============ HERO ============ -->
-<section class="hero">
+<!-- ============ HERO: THE FIGURE ============ -->
+<section class="hero figure-hero" id="figure">
   <div class="hero-copy">
-    <p class="label">[ azoki market ] <span>objects no. 001 to 018</span></p>
-    <h1>Real objects from made-up <em>worlds.</em></h1>
-    <p class="hero-sub">Prints, tapestries, glow boxes and stitched crewnecks. Some start life as live wallpapers at Azoki Studios. All of them end up somewhere you can touch.</p>
-    <p class="soon-note" hidden><i aria-hidden="true"></i>Opening soon. Nothing is for sale yet: shortlist what you like and you will hear the day the doors open.</p>
+    <p class="label">[ no. 000 ] <span>vinyl figure, limited to 500</span></p>
+    <h1>Only 500 were ever <em>made.</em></h1>
+    <p class="hero-sub">Green buzzcut, blond tee, wide jeans and a tangerine in his hand. These boxed figures are the last of the 500, and they are going for <b data-price="tangerine-figure">$9.99</b> while they last.</p>
     <div class="hero-cta">
-      <a class="btn ink" href="#shop">See everything</a>
-      <a class="btn line" href="#glow">Turn the lights off <span aria-hidden="true">-&gt;</span></a>
+      <button class="btn red" data-add="tangerine-figure">Buy now · <span data-price="tangerine-figure">$9.99</span></button>
+      <a class="btn line" href="product.html?id=tangerine-figure">See every angle <span aria-hidden="true">-&gt;</span></a>
     </div>
+    <p class="hero-fine">Plus $5.99 shipping in the US. Secure checkout by Stripe.</p>
   </div>
-  <div class="stack" aria-hidden="true">
-    <div class="sun"></div>
-    <div class="s s1" data-mock="shark-tapestry"></div>
-    <div class="s s2" data-mock="scream-print"></div>
-    <div class="s s3" data-mock="bloom-glow"></div>
-    <p class="tag t1">No. 013<br>The Shark</p>
-    <p class="tag t2">No. 002<br>The Scream, Thermal</p>
+  <div class="fig-stage">
+    <video class="fig-video" src="assets/figure-trailer.mp4" poster="assets/fig-render.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The vinyl figure in a tangerine grove"></video>
+    <p class="tag fig-tag">No. 000<br>1 of 500</p>
   </div>
 </section>
 
 <!-- ============ CATEGORIES ============ -->
 <section class="index">
-  <p class="label reveal">[ the shelves ]</p>
+  <p class="label reveal">[ two things for sale ]</p>
   <ul class="cats reveal" id="cats"></ul>
 </section>
 
@@ -83,7 +76,7 @@
 <section class="lens" id="lens">
   <div class="shop-head">
     <div>
-      <p class="label reveal">[ no. 001 to 009 ] the coded lens collection</p>
+      <p class="label reveal">[ no. 001 to 009 ] ascii posters</p>
       <h2 class="reveal">Old masters, <em>retyped.</em></h2>
     </div>
     <p class="lens-note reveal">Van Gogh, Hokusai, Munch and the Hubble telescope, rebuilt one character at a time. From across the room it is the picture you know. Up close, every mark is a letter, a number or a symbol.</p>
@@ -92,75 +85,16 @@
   <p class="lens-more reveal"><a class="btn line" href="#shop" data-filter="lens">See all nine <span aria-hidden="true">-&gt;</span></a></p>
 </section>
 
-<!-- ============ GLOW ============ -->
-<section class="glowsec" id="glow">
-  <div class="glow-copy">
-    <p class="label">[ no. 016 ] glow box</p>
-    <h2 id="glowLine">Go on. Turn the lights off.</h2>
-    <p>A glow box is a picture with a light behind it. In daylight it sits there quietly. In the dark, the whale looks the way it does on a screen at midnight.</p>
-    <button class="lightsw big" id="lightSwitch" role="switch" aria-checked="true"><span class="knob" aria-hidden="true"></span>room lights: <b class="sw-state">on</b></button>
-    <div class="glow-buy">
-      <a class="btn paper" href="product.html?id=whale-glow">See the box</a>
-      <button class="btn line inv" data-add="whale-glow">[ + add to cart ]</button>
-    </div>
-  </div>
-  <div class="glow-stage">
-    <div class="g1" data-mock="whale-glow" data-off="1"></div>
-    <div class="g2" data-mock="bloom-glow" data-off="1"></div>
-    <div class="shelf" aria-hidden="true"></div>
-  </div>
-</section>
-
 <!-- ============ SHOP ============ -->
 <section class="shop" id="shop">
   <div class="shop-head">
     <div>
       <p class="label reveal">[ shop ]</p>
-      <h2 class="reveal">Everything, <em>all at once.</em></h2>
+      <h2 class="reveal">The figure and <em>the posters.</em></h2>
     </div>
     <div class="chips" id="chips" role="group" aria-label="Filter by kind"></div>
   </div>
   <div class="grid" id="grid"></div>
-</section>
-
-<!-- ============ MAKE YOUR OWN ============ -->
-<section class="stitch custom" id="custom">
-  <div class="stitch-stage reveal" data-mock="custom-print"></div>
-  <div class="stitch-copy reveal">
-    <p class="label">[ no. 010 ] make your own</p>
-    <h2>Your photo, or your pet, in <em>letters.</em></h2>
-    <p>Every print in the shop is a picture made of text. This one is yours. Build it in Coded Lens, the free Azoki tool that rebuilds any photo or clip out of glowing characters, then send it in to be printed.</p>
-    <ol class="how">
-      <li><b>Open Coded Lens.</b> Drop in a photo or a clip. It runs in your browser, so the picture stays on your device.</li>
-      <li><b>Pick a look.</b> Code Sea, Matrix Rain, Blueprint and seven more. Tune it until you like it.</li>
-      <li><b>Export, then Print.</b> It saves a poster-sized picture, up to 24 x 36 inches.</li>
-      <li><b>Send it in.</b> Email the file to <a href="mailto:hello@azokistudios.com?subject=My%20own%20print">hello@azokistudios.com</a> with the size you want.</li>
-    </ol>
-    <p class="custom-soon" hidden>Printing starts when the shop opens. Make yours now and shortlist one, and you will hear the day it does.</p>
-    <div class="stitch-buy">
-      <a class="btn red" href="https://codedlens.com" target="_blank" rel="noopener">Open Coded Lens <span aria-hidden="true">-&gt;</span></a>
-      <button class="btn line" data-add="custom-print">[ + add to cart ]</button>
-      <a class="btn line" href="product.html?id=custom-print">Details</a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ STITCH ============ -->
-<section class="stitch" id="stitch">
-  <div class="stitch-stage reveal" id="stitchStage"></div>
-  <div class="stitch-copy reveal">
-    <p class="label">[ no. 018 ] embroidery</p>
-    <h2>Wear <em id="stitchCity">Atlanta</em> on your chest.</h2>
-    <p>A skyline stitched in one thread colour and framed like a stamp. Pick the city, pick the cloth.</p>
-    <p class="mini">City</p>
-    <div class="chips" id="stitchCities" role="group" aria-label="City"></div>
-    <p class="mini">Colour</p>
-    <div class="swatches" id="stitchColours" role="group" aria-label="Colour"></div>
-    <div class="stitch-buy">
-      <button class="btn red" id="stitchAdd" data-add="city-crew">Add to cart · $58</button>
-      <a class="btn line" href="product.html?id=city-crew">Details</a>
-    </div>
-  </div>
 </section>
 
 <!-- ============ STUDIO ============ -->
@@ -168,8 +102,8 @@
   <div class="studio-pic reveal"><img src="assets/art-school.jpg" alt="A shark drawn in text characters over a reef, from Code Sea" loading="lazy"></div>
   <div class="studio-copy reveal">
     <p class="label">[ azoki studios ]</p>
-    <h2>Before it was a print, it was <em>alive.</em></h2>
-    <p>The whale, the village and the reef all come from Azoki Studios, where they are live wallpapers that swim, stroll and grow behind your desktop icons. The Market is where they hold still.</p>
+    <h2>Made at <em>Azoki Studios.</em></h2>
+    <p>The posters are made with Coded Lens, the free Azoki tool that rebuilds any photo or clip out of characters. Azoki Studios is where the live wallpapers and apps live. The Market is where things hold still.</p>
     <a class="btn glowbtn" data-sibling="studios" href="https://azokistudios.com">Visit Azoki Studios <span aria-hidden="true">-&gt;</span></a>
   </div>
 </section>
@@ -202,18 +136,6 @@
     </nav>
   </div>
 </footer>
-
-<dialog class="drawer" id="cart" aria-label="Your cart">
-  <div class="drawer-in">
-    <header><h2>Cart (<span data-cart-count>0</span>)</h2><button data-close aria-label="Close cart">[ close ]</button></header>
-    <div class="drawer-body" id="cartBody"></div>
-    <footer id="cartFoot">
-      <div class="sum"><span>Subtotal</span><b id="cartTotal">$0</b></div>
-      <button class="btn red grow" id="checkout">Checkout</button>
-      <p class="note" id="cartNote" role="status"></p>
-    </footer>
-  </div>
-</dialog>
 
 <script src="js/products.js"></script>
 <script src="js/market.js"></script>

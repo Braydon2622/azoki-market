@@ -8,18 +8,27 @@
   const byId = (id) => M.products.find((p) => p.id === id);
   const catOf = (p) => M.categories.find((c) => c.id === p.cat);
   const money = (n) => M.currency + (Number.isInteger(n) ? n : n.toFixed(2));
-  const KIND = { print: 'Print', tapestry: 'Tapestry', glow: 'Glow box', crew: 'Crewneck' };
+  const KIND = { print: 'ASCII poster', tapestry: 'Tapestry', glow: 'Glow box', crew: 'Crewneck', figure: 'Vinyl figure' };
   /* While MARKET.open is false nothing is for sale: prices are hidden and the cart becomes a
      shortlist that is sent along with the email sign-up. */
   const OPEN = M.open !== false;
 
-  /* Once the shop is open, a product is for sale only if it has Shopify variant ids
-     (MARKET.shopify plus the product's `variants`). The rest say "coming soon". */
-  const vkey = (o) => Object.values(o).join(' / ');
-  const variantOf = (p, o) => (p.variants && p.variants[vkey(o)]) || '';
-  const sells = (p) => OPEN && !!(M.shopify && p.variants);
+  /* Payment is a Stripe Payment Link per product size (see products.js). A product with no
+     link says "coming soon". */
+  const L = M.links || {};
+  const linksOf = (p) => p.buy || (p.type === 'figure' ? [L.figure] : p.type === 'print' ? [L.posterS, L.posterM, L.posterL] : []);
+  const sizeIx = (p, o) => (p.options.Size && o && o.Size ? Math.max(0, p.options.Size.indexOf(o.Size)) : 0);
+  const linkOf = (p, o) => linksOf(p)[sizeIx(p, o)] || '';
+  const sells = (p) => OPEN && linksOf(p).some(Boolean);
+  const ref = (p, o) => (p.id + '__' + (o && o.Size ? o.Size : 'one')).replace(/[^A-Za-z0-9_-]+/g, '');
+  /* Sends the buyer to Stripe for this product and size. */
+  function buy(p, o) {
+    const u = linkOf(p, o); if (!u) { goNews(); return; }
+    location.href = u + (u.indexOf('?') < 0 ? '?' : '&') + 'client_reference_id=' + encodeURIComponent(ref(p, o));
+  }
 
   function defaults(p) { const o = {}; for (const k in p.options) o[k] = p.options[k][0]; return o; }
+  const shipNote = (p) => (p.ship ? ' + ' + money(p.ship) + ' shipping' : '');
   function priceOf(p, o) {
     if (p.prices && p.options.Size && o && o.Size) return p.prices[Math.max(0, p.options.Size.indexOf(o.Size))];
     let n = p.price;
@@ -79,7 +88,7 @@
 
   function add(id, opts, qty) {
     const p = byId(id); opts = Object.assign(defaults(p), opts || {});
-    if (OPEN && !sells(p)) { goNews(); return; }
+    if (OPEN) { buy(p, opts); return; }
     const s = sig(id, opts), line = cart.find((l) => sig(l.id, l.opts) === s);
     if (line) { if (OPEN) line.qty += qty || 1; } else cart.push({ id, opts, qty: OPEN ? qty || 1 : 1 });
     save(); paintCart(); openCart();
@@ -118,10 +127,7 @@
     const em = $('input[type=email]', news); if (em) em.focus({ preventScroll: true });
   }
   /* Hands the whole cart to Shopify's checkout: /cart/<variant id>:<quantity>,... */
-  function checkoutLink() {
-    const ids = cart.map((l) => { const v = variantOf(byId(l.id), l.opts); return v ? v + ':' + l.qty : ''; });
-    return M.shopify && ids.length && ids.every(Boolean) ? 'https://' + M.shopify + '/cart/' + ids.join(',') : '';
-  }
+  function checkoutLink() { return ''; }
   function cartEvents() {
     const d = $('#cart'); if (!d) return;
     $$('[data-open-cart]').forEach((b) => b.addEventListener('click', openCart));
@@ -160,10 +166,10 @@
     const multi = (p.step || p.prices) && p.options.Size && p.options.Size.length > 1;
     return '<article class="card reveal" data-cat="' + p.cat + '"' + (p.lens ? ' data-lens="1"' : '') + '>' +
       '<a class="card-pic" style="view-transition-name:pic-' + p.id + '" href="product.html?id=' + p.id + '" aria-label="' + esc(p.name) + '">' + mock(p) + '</a>' +
-      '<div class="card-top"><span>No. ' + p.no + '</span><span>' + (p.custom ? 'made by you' : p.lens ? 'Coded Lens' : p.from ? 'from ' + esc(p.from) : 'Azoki original') + '</span></div>' +
+      '<div class="card-top"><span>No. ' + p.no + '</span><span>' + (p.limited ? '1 of 500' : p.custom ? 'made by you' : p.lens ? 'Coded Lens' : p.from ? 'from ' + esc(p.from) : 'Azoki original') + '</span></div>' +
       '<h3><a href="product.html?id=' + p.id + '">' + esc(p.name) + '</a></h3>' +
       '<div class="card-bot"><span>' + KIND[p.type] + '</span><span class="price">' + (sells(p) ? (multi ? 'from ' : '') + money(p.price) : OPEN ? 'coming soon' : 'opening soon') + '</span></div>' +
-      '<button class="quick" data-add="' + p.id + '">' + (sells(p) ? '[ + add to cart ]' : OPEN ? '[ tell me when ]' : '[ + shortlist ]') + '</button></article>';
+      '<button class="quick" data-add="' + p.id + '">' + (sells(p) ? '[ buy now ]' : OPEN ? '[ tell me when ]' : '[ + shortlist ]') + '</button></article>';
   }
   function grid() {
     const g = $('#grid'); if (!g) return;
@@ -245,16 +251,19 @@
     root.innerHTML =
       '<div class="pd"><div class="pd-stage"><div class="pd-pic" id="pdPic" style="view-transition-name:pic-' + p.id + '"></div>' +
       (p.type === 'glow' ? '<button class="lightsw" id="pdLight" role="switch" aria-checked="true">room lights: <b class="sw-state">on</b></button>' : '') +
-      (p.art ? '<div class="pd-thumbs"><button aria-pressed="true" data-v="mock">' + (p.type === 'tapestry' ? 'Hung' : p.type === 'glow' ? 'The box' : 'Framed') + '</button><button aria-pressed="false" data-v="art">The artwork</button>' + (p.zoom ? '<button aria-pressed="false" data-v="zoom">Close up</button>' : '') + '</div>' : '') +
+      (p.photos ? '<div class="pd-thumbs">' + p.photos.map((ph, i) => '<button aria-pressed="' + (i ? 'false' : 'true') + '" data-v="ph' + i + '">' + esc(ph[1]) + '</button>').join('') + '</div>' :
+       p.art ? '<div class="pd-thumbs"><button aria-pressed="true" data-v="mock">' + (p.type === 'tapestry' ? 'Hung' : p.type === 'glow' ? 'The box' : 'Framed') + '</button><button aria-pressed="false" data-v="art">The artwork</button>' + (p.zoom ? '<button aria-pressed="false" data-v="zoom">Close up</button>' : '') + '</div>' : '') +
       '</div><div class="pd-info">' +
       '<p class="crumb"><a href="index.html#shop">Shop</a> / ' + esc(catOf(p).name) + ' / No. ' + p.no + '</p>' +
+      (p.limited ? '<p class="pd-flag">Limited edition · 1 of 500 · final stock</p>' : '') +
       '<h1>' + esc(p.name) + '</h1>' +
       '<p class="pd-price"><span id="pdPrice"></span> <small>' + KIND[p.type] + '</small></p>' +
       '<p class="pd-blurb">' + esc(p.blurb) + '</p>' + optHtml +
-      '<div class="pd-buy"><div class="qty" role="group" aria-label="Quantity"' + (S ? '' : ' hidden') + '><button id="qm" aria-label="One fewer">-</button><output id="qv">1</output><button id="qp" aria-label="One more">+</button></div>' +
-      '<button class="btn red grow" id="pdAdd">' + (S ? 'Add to cart' : OPEN ? 'Tell me when it is here' : 'Add to shortlist') + ' <span id="pdAddPrice"></span></button></div>' +
+      '<div class="pd-buy"><div class="qty" role="group" aria-label="Quantity" hidden><button id="qm" aria-label="One fewer">-</button><output id="qv">1</output><button id="qp" aria-label="One more">+</button></div>' +
+      '<button class="btn red grow" id="pdAdd">' + (S ? 'Buy now' : OPEN ? 'Tell me when it is here' : 'Add to shortlist') + ' <span id="pdAddPrice"></span></button></div>' +
+      (S ? '<p class="pd-secure">Secure checkout by Stripe. ' + (p.ship ? 'Ships in the US.' : 'Free shipping in the US.') + '</p>' : '') +
       (S ? '' : OPEN ? '<p class="pd-soon">This one is not for sale yet. Leave your email and you will hear when it is.</p>' : '<p class="pd-soon">The shop is not open yet. Shortlist this and leave your email, and you will hear the day it is.</p>') +
-      '<details open><summary>Details</summary><ul>' + p.details.concat(S || p.prices ? [] : ['Sizes, materials and prices are still being settled']).map((d) => '<li>' + esc(d) + '</li>').join('') + '</ul></details>' +
+      '<details open><summary>Details</summary><ul>' + p.details.concat(S || p.prices || p.limited ? [] : ['Sizes, materials and prices are still being settled']).map((d) => '<li>' + esc(d) + '</li>').join('') + '</ul></details>' +
       (p.custom ? '<details open><summary>How it works</summary><ol class="how">' +
         '<li>Open <a href="' + M.codedLens + '" target="_blank" rel="noopener">Coded Lens</a> and drop in a photo or a clip. It runs in your browser, so the picture stays on your device.</li>' +
         '<li>Pick a look and tune it until you like it.</li>' +
@@ -264,14 +273,14 @@
       (p.from ? '<details><summary>Where it comes from</summary><p>This picture is a moment from <b>' + esc(p.from) + '</b>, a live wallpaper by Azoki Studios. On a desktop it never stops moving. <a data-sibling="studios" data-path="' + p.fromId + '/" href="' + M.studios + '/' + p.fromId + '/">See it alive -&gt;</a></p></details>' : '') +
       '</div></div>' +
       (others.length ? '<section class="more"><p class="label">[ goes well with ]</p><div class="grid">' + others.map(card).join('') + '</div></section>' : '') +
-      '<div class="buybar"><div><b>' + esc(p.name) + '</b><span id="bbPrice"></span></div><button class="btn red" id="bbAdd">' + (S ? 'Add to cart' : OPEN ? 'Tell me' : 'Shortlist') + '</button></div>';
+      '<div class="buybar"><div><b>' + esc(p.name) + '</b><span id="bbPrice"></span></div><button class="btn red" id="bbAdd">' + (S ? 'Buy now' : OPEN ? 'Tell me' : 'Shortlist') + '</button></div>';
 
-    let view = 'mock';
+    let view = p.photos ? 'ph0' : 'mock';
     const paint = () => {
       const pic = $('#pdPic');
-      pic.innerHTML = view === 'zoom' ? '<div class="mk flat"><img src="' + p.zoom + '" alt="' + esc(p.name) + ', close up showing the letters"></div>' : view === 'art' ? '<div class="mk flat"><img src="' + p.art + '" alt="' + esc(p.name) + ', the artwork"></div>' : mock(p, o, { off: !off });
-      const pr = S ? money(priceOf(p, o)) : OPEN ? 'Coming soon' : 'Opening soon';
-      $('#pdPrice').textContent = pr; $('#pdAddPrice').textContent = S ?'· ' + money(priceOf(p, o) * qty) : ''; $('#bbPrice').textContent = pr;
+      pic.innerHTML = view.startsWith('ph') ? '<div class="mk photo"><img src="' + p.photos[+view.slice(2)][0] + '" alt="' + esc(p.name + ', ' + p.photos[+view.slice(2)][1].toLowerCase()) + '"></div>' : view === 'zoom' ? '<div class="mk flat"><img src="' + p.zoom + '" alt="' + esc(p.name) + ', close up showing the letters"></div>' : view === 'art' ? '<div class="mk flat"><img src="' + p.art + '" alt="' + esc(p.name) + ', the artwork"></div>' : mock(p, o, { off: !off });
+      const pr = S ? money(priceOf(p, o)) + shipNote(p) : OPEN ? 'Coming soon' : 'Opening soon';
+      $('#pdPrice').textContent = pr; $('#pdAddPrice').textContent = S ? '· ' + money(priceOf(p, o)) : ''; $('#bbPrice').textContent = pr;
       $('#qv').textContent = qty;
       $$('[data-cur]', root).forEach((b) => { b.textContent = o[b.dataset.cur]; });
       root.classList.toggle('room-dark', off && view === 'mock');
@@ -348,7 +357,11 @@
     $$('.bar-track span').forEach((s) => { if (s.textContent === 'Small batches') s.textContent = 'Opening soon'; });
   }
 
-  pdp(); fillMocks(); cats(); featured(); grid(); lights(); stitch(); parallax(); quickAdd(); soon();
+  function heroBuy() {
+    const p = byId('tangerine-figure'); if (!p) return;
+    $$('[data-price="tangerine-figure"]').forEach((e) => { e.textContent = sells(p) ? money(p.price) : 'Opening soon'; });
+  }
+  pdp(); heroBuy(); fillMocks(); cats(); featured(); grid(); lights(); stitch(); parallax(); quickAdd(); soon();
   cartEvents(); paintCart(); siblings(); nav(); reveals(); signup();
-  window.__market = { add, count, total, checkoutLink,cart: () => cart, clear: () => { cart = []; save(); paintCart(); } };
+  window.__market = { add, count, total, linkOf, ref, cart: () => cart, clear: () => { cart = []; save(); paintCart(); } };
 })();
