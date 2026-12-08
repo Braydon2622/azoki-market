@@ -37,7 +37,7 @@
   <a class="logo" href="index.html" aria-label="Azoki Market, home">AZ<span class="o" aria-hidden="true"></span>KI<em>market</em></a>
   <nav class="nav-links" aria-label="Sections">
     <a href="#shop">Shop</a>
-    <a href="#figure">The figure</a>
+    <a href="#spin">The figure</a>
     <a href="#lens">ASCII posters</a>
     <a href="#studio">The studio</a>
   </nav>
@@ -56,13 +56,35 @@
     <p class="hero-sub">Green buzzcut, blond tee, wide jeans and a tangerine in his hand. These boxed figures are the last of the 500, and they are going for <b data-price="tangerine-figure">$9.99</b> while they last.</p>
     <div class="hero-cta">
       <button class="btn red" data-add="tangerine-figure">Buy now · <span data-price="tangerine-figure">$9.99</span></button>
-      <a class="btn line" href="product.html?id=tangerine-figure">See every angle <span aria-hidden="true">-&gt;</span></a>
+      <a class="btn line" href="#spin">Turn him around <span aria-hidden="true">-&gt;</span></a>
     </div>
     <p class="hero-fine">Plus $5.99 shipping in the US. Secure checkout by Stripe.</p>
   </div>
   <div class="fig-stage">
     <video class="fig-video" src="assets/figure-trailer.mp4" poster="assets/fig-render.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The vinyl figure in a tangerine grove"></video>
     <p class="tag fig-tag">No. 000<br>1 of 500</p>
+    <button class="reel-btn" data-reel><span class="tri" aria-hidden="true"></span>Watch the trailer <small>sound on · 0:20</small></button>
+  </div>
+</section>
+
+<!-- ============ 360: TURN HIM AROUND ============ -->
+<section class="spin" id="spin">
+  <div class="spin-stage reveal" data-spin="assets/spin/"></div>
+  <div class="spin-copy">
+    <p class="label reveal">[ no. 000 ] the figure, all the way around</p>
+    <h2 class="reveal">Turn him <em>around.</em></h2>
+    <p class="spin-sub reveal">These are renders of the real model the figure was made from. Drag him, or use the arrow keys.</p>
+    <dl class="plate reveal">
+      <div><dt>Edition</dt><dd>500 ever made</dd></div>
+      <div><dt>Format</dt><dd>Vinyl figure, boxed</dd></div>
+      <div><dt>In hand</dt><dd>One tangerine</dd></div>
+      <div><dt>Status</dt><dd>Final stock</dd></div>
+      <div><dt>Price</dt><dd><span data-price="tangerine-figure">$9.99</span> <small>+ $5.99 US shipping</small></dd></div>
+    </dl>
+    <div class="hero-cta reveal">
+      <button class="btn red" data-add="tangerine-figure">Buy now · <span data-price="tangerine-figure">$9.99</span></button>
+      <a class="btn line" href="product.html?id=tangerine-figure">Photos and details</a>
+    </div>
   </div>
 </section>
 
@@ -137,7 +159,18 @@
   </div>
 </footer>
 
+<dialog class="reel" id="reel" aria-label="The trailer">
+  <video src="assets/trailer-sound.mp4" poster="assets/trailer-poster.jpg" controls playsinline preload="none"></video>
+  <button class="reel-x" aria-label="Close the trailer">Close</button>
+</dialog>
+
+<div class="pill" id="pill">
+  <span><b>The Tangerine Figure</b> 1 of 500</span>
+  <button class="btn red" data-add="tangerine-figure">Buy · <span data-price="tangerine-figure">$9.99</span></button>
+</div>
+
 <script src="js/products.js"></script>
 <script src="js/market.js"></script>
+<script src="js/stage.js"></script>
 </body>
 </html>

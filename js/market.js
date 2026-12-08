@@ -165,7 +165,7 @@
   function card(p) {
     const multi = (p.step || p.prices) && p.options.Size && p.options.Size.length > 1;
     return '<article class="card reveal" data-cat="' + p.cat + '"' + (p.lens ? ' data-lens="1"' : '') + '>' +
-      '<a class="card-pic" style="view-transition-name:pic-' + p.id + '" href="product.html?id=' + p.id + '" aria-label="' + esc(p.name) + '">' + mock(p) + '</a>' +
+      '<a class="card-pic" style="view-transition-name:pic-' + p.id + '" href="product.html?id=' + p.id + '" aria-label="' + esc(p.name) + '"' + (p.zoom ? ' data-zoom="' + p.zoom + '"' : '') + '>' + mock(p) + (p.zoom ? '<span class="loupe" aria-hidden="true"></span>' : '') + '</a>' +
       '<div class="card-top"><span>No. ' + p.no + '</span><span>' + (p.limited ? '1 of 500' : p.custom ? 'made by you' : p.lens ? 'Coded Lens' : p.from ? 'from ' + esc(p.from) : 'Azoki original') + '</span></div>' +
       '<h3><a href="product.html?id=' + p.id + '">' + esc(p.name) + '</a></h3>' +
       '<div class="card-bot"><span>' + KIND[p.type] + '</span><span class="price">' + (sells(p) ? (multi ? 'from ' : '') + money(p.price) : OPEN ? 'coming soon' : 'opening soon') + '</span></div>' +
@@ -251,7 +251,7 @@
     root.innerHTML =
       '<div class="pd"><div class="pd-stage"><div class="pd-pic" id="pdPic" style="view-transition-name:pic-' + p.id + '"></div>' +
       (p.type === 'glow' ? '<button class="lightsw" id="pdLight" role="switch" aria-checked="true">room lights: <b class="sw-state">on</b></button>' : '') +
-      (p.photos ? '<div class="pd-thumbs">' + p.photos.map((ph, i) => '<button aria-pressed="' + (i ? 'false' : 'true') + '" data-v="ph' + i + '">' + esc(ph[1]) + '</button>').join('') + '</div>' :
+      (p.photos ? '<div class="pd-thumbs">' + (p.spin ? '<button aria-pressed="true" data-v="spin">360°</button>' : '') + p.photos.map((ph, i) => '<button aria-pressed="' + (i || p.spin ? 'false' : 'true') + '" data-v="ph' + i + '">' + esc(ph[1]) + '</button>').join('') + '</div>' :
        p.art ? '<div class="pd-thumbs"><button aria-pressed="true" data-v="mock">' + (p.type === 'tapestry' ? 'Hung' : p.type === 'glow' ? 'The box' : 'Framed') + '</button><button aria-pressed="false" data-v="art">The artwork</button>' + (p.zoom ? '<button aria-pressed="false" data-v="zoom">Close up</button>' : '') + '</div>' : '') +
       '</div><div class="pd-info">' +
       '<p class="crumb"><a href="index.html#shop">Shop</a> / ' + esc(catOf(p).name) + ' / No. ' + p.no + '</p>' +
@@ -275,10 +275,11 @@
       (others.length ? '<section class="more"><p class="label">[ goes well with ]</p><div class="grid">' + others.map(card).join('') + '</div></section>' : '') +
       '<div class="buybar"><div><b>' + esc(p.name) + '</b><span id="bbPrice"></span></div><button class="btn red" id="bbAdd">' + (S ? 'Buy now' : OPEN ? 'Tell me' : 'Shortlist') + '</button></div>';
 
-    let view = p.photos ? 'ph0' : 'mock';
+    let view = p.spin ? 'spin' : p.photos ? 'ph0' : 'mock';
     const paint = () => {
       const pic = $('#pdPic');
-      pic.innerHTML = view.startsWith('ph') ? '<div class="mk photo"><img src="' + p.photos[+view.slice(2)][0] + '" alt="' + esc(p.name + ', ' + p.photos[+view.slice(2)][1].toLowerCase()) + '"></div>' : view === 'zoom' ? '<div class="mk flat"><img src="' + p.zoom + '" alt="' + esc(p.name) + ', close up showing the letters"></div>' : view === 'art' ? '<div class="mk flat"><img src="' + p.art + '" alt="' + esc(p.name) + ', the artwork"></div>' : mock(p, o, { off: !off });
+      if (view === 'spin') { if (!$('[data-spin]', pic)) { pic.innerHTML = '<div class="mk photo spin-stage" data-spin="' + p.spin + '"></div>'; if (window.__spin) window.__spin(pic.firstChild); } }
+      else pic.innerHTML = view.startsWith('ph') ? '<div class="mk photo"><img src="' + p.photos[+view.slice(2)][0] + '" alt="' + esc(p.name + ', ' + p.photos[+view.slice(2)][1].toLowerCase()) + '"></div>' : view === 'zoom' ? '<div class="mk flat"><img src="' + p.zoom + '" alt="' + esc(p.name) + ', close up showing the letters"></div>' : view === 'art' ? '<div class="mk flat"><img src="' + p.art + '" alt="' + esc(p.name) + ', the artwork"></div>' : mock(p, o, { off: !off });
       const pr = S ? money(priceOf(p, o)) + shipNote(p) : OPEN ? 'Coming soon' : 'Opening soon';
       $('#pdPrice').textContent = pr; $('#pdAddPrice').textContent = S ? '· ' + money(priceOf(p, o)) : ''; $('#bbPrice').textContent = pr;
       $('#qv').textContent = qty;

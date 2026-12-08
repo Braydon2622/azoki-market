@@ -31,7 +31,7 @@ window.MARKET = {
   products: [
     {
       id: 'tangerine-figure', no: '000', name: 'The Tangerine Figure', cat: 'figures', type: 'figure', limited: true,
-      photo: 'assets/fig-render.jpg', art: 'assets/fig-render.jpg', wall: '#efe9dd', price: 9.99, ship: 5.99,
+      photo: 'assets/fig-render.jpg', art: 'assets/fig-render.jpg', spin: 'assets/spin/', wall: '#efe9dd', price: 9.99, ship: 5.99,
       photos: [
         ['assets/fig-render.jpg', 'Studio'], ['assets/fig-front.jpg', 'Front'], ['assets/fig-three-quarter.jpg', 'Side'],
         ['assets/fig-back.jpg', 'Back'], ['assets/fig-fern.jpg', 'At home'], ['assets/fig-flowers.jpg', 'On a shelf']
