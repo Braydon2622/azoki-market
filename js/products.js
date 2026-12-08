@@ -31,14 +31,14 @@ window.MARKET = {
   products: [
     {
       id: 'tangerine-figure', no: '000', name: 'The Tangerine Figure', cat: 'figures', type: 'figure', limited: true,
-      photo: 'assets/fig-render.jpg', art: 'assets/fig-render.jpg', spin: 'assets/spin/', wall: '#efe9dd', price: 9.99, ship: 5.99,
+      photo: 'assets/fig-render.jpg', art: 'assets/fig-render.jpg', spin: 'assets/spin/', wall: '#efe9dd', price: 9.99, ship: 6.99,
       photos: [
         ['assets/fig-render.jpg', 'Studio'], ['assets/fig-front.jpg', 'Front'], ['assets/fig-three-quarter.jpg', 'Side'],
         ['assets/fig-back.jpg', 'Back'], ['assets/fig-fern.jpg', 'At home'], ['assets/fig-flowers.jpg', 'On a shelf']
       ],
       blurb: 'Green buzzcut, blond tee, wide jeans, chunky sneakers and a tangerine in his hand. A limited vinyl figure: only 500 were ever made, and these boxed ones are the last of them.',
       options: {},
-      details: ['Vinyl figure, boxed', 'Limited edition: only 500 were ever made', 'Final stock', '$9.99 plus $5.99 shipping in the US']
+      details: ['Vinyl figure, boxed', 'Limited edition: only 500 were ever made', 'Final stock', '$9.99 plus $6.99 shipping in the US']
     },
     {
       id: 'starry-print', no: '001', name: "Starry Night.exe", cat: 'prints', type: 'print', lens: true, land: true,
