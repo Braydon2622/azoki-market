@@ -48,23 +48,27 @@
 </header>
 
 <main>
-<!-- ============ HERO: THE FIGURE ============ -->
-<section class="hero figure-hero" id="figure">
-  <div class="hero-copy">
-    <p class="label">[ no. 000 ] <span>vinyl figure, limited to 500</span></p>
-    <h1>Only 500 were ever <em>made.</em></h1>
-    <p class="hero-sub">Green buzzcut, blond tee, wide jeans and a tangerine in his hand. These boxed figures are the last of the 500, and they are going for <b data-price="tangerine-figure">$9.99</b> while they last.</p>
-    <div class="hero-cta">
+<!-- ============ HERO: THE GROVE ============ -->
+<section class="world" id="figure" aria-label="The Tangerine Figure in the grove">
+  <video class="world-video" poster="assets/hero-wide.jpg" autoplay muted loop playsinline preload="auto"
+    data-wide="assets/hero-wide.mp4" data-tall="assets/figure-trailer.mp4" data-tall-poster="assets/fig-render.jpg" aria-hidden="true"></video>
+  <div class="world-scrim" aria-hidden="true"></div>
+  <div class="world-copy">
+    <p class="world-tag"><span>No. 000</span> The Tangerine Figure</p>
+    <h1 class="world-title"><span>Only 500</span> <span>were ever</span> <span><em>made.</em></span></h1>
+    <p class="world-sub">Out in the tangerine grove, the last boxed figures are waiting. Green buzzcut, blond tee, a tangerine in his hand. <b data-price="tangerine-figure">$9.99</b> while they last.</p>
+    <div class="world-cta">
       <button class="btn red" data-add="tangerine-figure">Buy now · <span data-price="tangerine-figure">$9.99</span></button>
-      <a class="btn line" href="#spin">Turn him around <span aria-hidden="true">-&gt;</span></a>
+      <button class="watch" data-reel><span class="tri" aria-hidden="true"></span><span>Watch the full trailer<small>0:20 · sound on</small></span></button>
     </div>
-    <p class="hero-fine">Plus $6.99 shipping in the US. Secure checkout by Stripe.</p>
+    <p class="world-fine">+ $6.99 US shipping · secure checkout by Stripe</p>
   </div>
-  <div class="fig-stage">
-    <video class="fig-video" src="assets/figure-trailer.mp4" poster="assets/fig-render.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The vinyl figure in a tangerine grove"></video>
-    <p class="tag fig-tag">No. 000<br>1 of 500</p>
-    <button class="reel-btn" data-reel><span class="tri" aria-hidden="true"></span>Watch the trailer <small>sound on · 0:20</small></button>
+  <div class="world-foot">
+    <p class="world-count"><b>1</b> of 500 · final stock</p>
+    <a class="world-down" href="#spin">Turn him around<span aria-hidden="true"></span></a>
+    <button class="world-sound" id="worldSound" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">Sound off</span></button>
   </div>
+  <audio id="worldAudio" src="assets/grove-score.mp3" loop preload="none"></audio>
 </section>
 
 <!-- ============ 360: TURN HIM AROUND ============ -->

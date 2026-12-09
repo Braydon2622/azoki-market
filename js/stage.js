@@ -77,3 +77,38 @@
   const pill = $('#pill'), hero = $('#figure');
   if (pill && hero) new IntersectionObserver((es) => es.forEach((x) => pill.classList.toggle('on', !x.isIntersecting)), { threshold: 0 }).observe(hero);
 })();
+
+/* ---------- the grove hero: the right loop for the screen, the height under the header, and the score ---------- */
+(() => {
+  const world = document.getElementById('figure');
+  if (!world || !world.classList.contains('world')) return;
+  const v = world.querySelector('.world-video');
+  const fit = () => {
+    const nav = document.getElementById('nav'), bar = document.querySelector('.bar');
+    const top = (bar ? bar.offsetHeight : 0) + (nav ? nav.offsetHeight : 0);
+    document.documentElement.style.setProperty('--top', top + 'px');
+  };
+  fit(); addEventListener('resize', fit);
+  const tall = matchMedia('(max-width: 900px), (max-aspect-ratio: 4/5)');
+  const pick = () => {
+    const src = tall.matches ? v.dataset.tall : v.dataset.wide;
+    if (tall.matches && v.dataset.tallPoster) v.poster = v.dataset.tallPoster;
+    if (v.getAttribute('src') !== src) { v.src = src; v.load(); }
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(() => {});
+  };
+  pick(); tall.addEventListener('change', pick);
+  v.addEventListener('error', () => { if (v.dataset.tall && v.getAttribute('src') !== v.dataset.tall) { v.src = v.dataset.tall; v.play().catch(() => {}); } });
+  const a = document.getElementById('worldAudio'), b = document.getElementById('worldSound');
+  if (a && b) {
+    a.volume = 0.6;
+    b.addEventListener('click', () => {
+      const on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', String(on));
+      b.querySelector('.lbl').textContent = on ? 'Sound on' : 'Sound off';
+      if (on) a.play().catch(() => {}); else a.pause();
+    });
+    document.querySelectorAll('[data-reel]').forEach((x) => x.addEventListener('click', () => {
+      if (!a.paused) { a.pause(); b.setAttribute('aria-pressed', 'false'); b.querySelector('.lbl').textContent = 'Sound off'; }
+    }));
+  }
+})();
